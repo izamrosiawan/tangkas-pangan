@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tangkas Pangan - Regional Food Security & Inflation Early Warning System</title>
+  <meta name="description" content="Longitudinal empirical food security & regional inflation forecasting across 10 strategic Indonesian provinces with weather anomaly stress-test modeling.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav-wrapper">
+    <nav class="floating-nav">
+      <a href="#" class="nav-brand">
+        <div class="brand-icon">
+          <i data-lucide="sprout" style="width: 16px; height: 16px;"></i>
+        </div>
+        <div class="brand-title">TANGKAS <span>PANGAN</span></div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#hero-chapter" class="nav-link active">Overview</a></li>
+        <li><a href="#pillars-chapter" class="nav-link">Pillars of Security</a></li>
+        <li><a href="#simulator-chapter" class="nav-link">Stress-Test Lab</a></li>
+        <li><a href="#matrix-chapter" class="nav-link">Regional Matrix</a></li>
+        <li><a href="#analytics-chapter" class="nav-link">Price Dynamics</a></li>
+        <li><a href="#research-chapter" class="nav-link">Methodology</a></li>
+      </ul>
+
+      <a href="notebook.ipynb" class="nav-action-btn" target="_blank" title="Buka Jupyter Notebook">
+        <i data-lucide="file-code" style="width: 15px; height: 15px;"></i>
+      </a>
+    </nav>
+  </header>
+
+  <section class="hero-chapter" id="hero-chapter">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>INDONESIAN REGIONAL FOOD SECURITY & INFLATION RADAR</span>
+      </div>
+
+      <h1 class="hero-h1">
+        Regional Food Security <br>
+        <span class="hero-highlight">& Inflation Early Warning System</span>
+      </h1>
+
+      <p class="hero-subtext">
+        Pembedahan kuantitatif volatilitas harga komoditas pangan pokok, korelasi anomali curah hujan BMKG, dan simulasi stress-test inflasi daerah di 10 provinsi strategis Indonesia.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#simulator-chapter" class="btn-island-primary">
+          <span>Launch Stress-Test Lab</span>
+          <div class="btn-island-icon-pod">
+            <i data-lucide="shield-alert" style="width: 14px; height: 14px;"></i>
+          </div>
+        </a>
+        <a href="#matrix-chapter" class="btn-island-secondary">
+          <span>Explore Regional Matrix</span>
+          <div class="btn-island-icon-pod-subtle">
+            <i data-lucide="map-pin" style="width: 14px; height: 14px;"></i>
+          </div>
+        </a>
+      </div>
+
+      <div class="double-bezel-hero-deck">
+        <div class="hero-deck-core">
+          <div class="telemetry-col">
+            <span class="telemetry-num">10 Wilayah</span>
+            <span class="telemetry-desc">Provinsi Terpantau</span>
+          </div>
+          <div class="telemetry-col">
+            <span class="telemetry-num">5 Komoditas</span>
+            <span class="telemetry-desc">Keranjang Pangan Pokok</span>
+          </div>
+          <div class="telemetry-col">
+            <span class="telemetry-num">2.45%</span>
+            <span class="telemetry-desc">XGBoost Forecast MAPE</span>
+          </div>
+          <div class="telemetry-col">
+            <span class="telemetry-num">DuckDB</span>
+            <span class="telemetry-desc">Embedded Fast Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stream-ticker-section">
+    <div class="stream-ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span> BERAS MEDIUM: Rp 13.850 (+1.8% MoM) &bull; STATUS: STABIL AMAN</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background: var(--color-danger);"></span> CABAI RAWIT: Rp 54.200 (+18.4% MoM) &bull; STATUS: SIAGA TINGGI</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background: var(--color-warning);"></span> BAWANG MERAH: Rp 38.900 (+9.2% MoM) &bull; STATUS: WASPADA</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> DAGING AYAM RAS: Rp 37.600 (+2.4% MoM) &bull; STATUS: TERKENDALI</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> MINYAK GORENG: Rp 18.200 (+0.8% MoM) &bull; STATUS: PASOKAN CUKUP</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> BERAS MEDIUM: Rp 13.850 (+1.8% MoM) &bull; STATUS: STABIL AMAN</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background: var(--color-danger);"></span> CABAI RAWIT: Rp 54.200 (+18.4% MoM) &bull; STATUS: SIAGA TINGGI</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background: var(--color-warning);"></span> BAWANG MERAH: Rp 38.900 (+9.2% MoM) &bull; STATUS: WASPADA</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> DAGING AYAM RAS: Rp 37.600 (+2.4% MoM) &bull; STATUS: TERKENDALI</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> MINYAK GORENG: Rp 18.200 (+0.8% MoM) &bull; STATUS: PASOKAN CUKUP</span>
+    </div>
+  </div>
+
+  <section class="chapter-section" id="pillars-chapter">
+    <div class="chapter-heading-box">
+      <span class="chapter-eyebrow">Food Security Architecture</span>
+      <h2 class="chapter-title">The 4 Pillars of Regional Food Security</h2>
+      <p class="chapter-desc">
+        Indikator kunci kerentanan pasokan dan stabilitas harga komoditas pangan menurut standar Badan Pangan Nasional (Bapanas) dan Bank Indonesia.
+      </p>
+    </div>
+
+    <div class="asymmetric-bento-grid">
+      <div class="double-bezel-card bento-col-8">
+        <div class="bezel-core-box">
+          <div>
+            <div class="bezel-top-row">
+              <div class="bezel-icon-pod"><i data-lucide="trending-up"></i></div>
+              <span class="bezel-badge">Price Volatility</span>
+            </div>
+            <h3 class="bezel-h3">Laju Deviasi & Volatilitas Harga (MA30)</h3>
+            <p class="bezel-p">
+              Pemantauan deviasi harga harian terhadap Moving Average 30 hari dan koefisien variasi 7 hari untuk menangkap sinyal awal spekulasi pasar atau penimbunan komoditas sebelum memicu inflasi umum.
+            </p>
+          </div>
+          <div class="bezel-bottom-meta">
+            <span class="meta-label">Sensitivity Weight:</span>
+            <span class="meta-val">40% EWI Composite Share</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="double-bezel-card bento-col-4">
+        <div class="bezel-core-box">
+          <div>
+            <div class="bezel-top-row">
+              <div class="bezel-icon-pod"><i data-lucide="cloud-rain"></i></div>
+              <span class="bezel-badge">BMKG Climate Shock</span>
+            </div>
+            <h3 class="bezel-h3">Anomali Cuaca & Iklim</h3>
+            <p class="bezel-p">
+              Curah hujan ekstrem (>50 mm/hari) memicu kegagalan panen cabai dan bawang hingga 35%.
+            </p>
+          </div>
+          <div class="bezel-bottom-meta">
+            <span class="meta-label">Weather Impact:</span>
+            <span class="meta-val">30% EWI Weight</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="double-bezel-card bento-col-4">
+        <div class="bezel-core-box">
+          <div>
+            <div class="bezel-top-row">
+              <div class="bezel-icon-pod"><i data-lucide="truck"></i></div>
+              <span class="bezel-badge">Logistics Buffer</span>
+            </div>
+            <h3 class="bezel-h3">Disrupsi Rantai Pasok</h3>
+            <p class="bezel-p">
+              Kelancaran distribusi tol laut dan pelabuhan antarpulau untuk mencegah disparitas harga antardaerah.
+            </p>
+          </div>
+          <div class="bezel-bottom-meta">
+            <span class="meta-label">Inter-island Risk:</span>
+            <span class="meta-val">High Vulnerability</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="double-bezel-card bento-col-8">
+        <div class="bezel-core-box">
+          <div>
+            <div class="bezel-top-row">
+              <div class="bezel-icon-pod"><i data-lucide="shopping-bag"></i></div>
+              <span class="bezel-badge">Demand Shocks</span>
+            </div>
+            <h3 class="bezel-h3">Lonjakan Permintaan Musiman (Festive Surge)</h3>
+            <p class="bezel-p">
+              Pola musiman Ramadan, Idul Fitri, dan Nataru yang secara historis meningkatkan volume konsumsi rumah tangga sebesar 18-25%, membutuhkan intervensi cadangan pemerintah lebih awal.
+            </p>
+          </div>
+          <div class="bezel-bottom-meta">
+            <span class="meta-label">Peak Surge Windows:</span>
+            <span class="meta-val">Q1-Q2 & Q4 Annual Cycle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-section" id="simulator-chapter" style="background: rgba(15, 23, 42, 0.02);">
+    <div class="chapter-heading-box">
+      <span class="chapter-eyebrow">Stress-Testing Simulator</span>
+      <h2 class="chapter-title">Food Stress & Inflation Simulator Lab</h2>
+      <p class="chapter-desc">
+        Uji ketahanan pangan daerah terhadap skenario curah hujan ekstrem (La Nina), disrupsi logistik, dan kenaikan biaya pakan secara interaktif.
+      </p>
+    </div>
+
+    <div class="simulator-layout">
+      <div class="double-bezel-card">
+        <div class="bezel-core-box">
+          <div>
+            <div class="bezel-top-row">
+              <span style="font-weight: 700; font-size: 1rem;">Macroeconomic & Weather Shock Controls</span>
+              <span class="bezel-badge">Interactive Engine</span>
+            </div>
+
+            <div class="scenario-pills">
+              <button class="pill-btn active" onclick="setPreset('baseline')">Baseline Normal</button>
+              <button class="pill-btn" onclick="setPreset('lanina')">La Nina Ekstrim (+50mm)</button>
+              <button class="pill-btn" onclick="setPreset('logistik')">Disrupsi Tol Laut (+30%)</button>
+              <button class="pill-btn" onclick="setPreset('ramadan')">Ramadan Surge (+25%)</button>
+            </div>
+
+            <div class="slider-unit-group">
+              <div class="slider-top-label">
+                <span>Anomali Curah Hujan BMKG (mm/hari)</span>
+                <span id="val-rain" style="font-family: var(--font-mono); color: var(--color-primary);">+20 mm</span>
+              </div>
+              <input type="range" min="0" max="80" value="20" class="slider-core" id="sim-rain">
+            </div>
+
+            <div class="slider-unit-group">
+              <div class="slider-top-label">
+                <span>Hambatan Jalur Distribusi Logistik (%)</span>
+                <span id="val-log" style="font-family: var(--font-mono); color: var(--color-primary);">+15%</span>
+              </div>
+              <input type="range" min="0" max="50" value="15" class="slider-core" id="sim-log">
+            </div>
+
+            <div class="slider-unit-group">
+              <div class="slider-top-label">
+                <span>Kenaikan Biaya Angkut / Solar (%)</span>
+                <span id="val-fuel" style="font-family: var(--font-mono); color: var(--color-primary);">+10%</span>
+              </div>
+              <input type="range" min="0" max="40" value="10" class="slider-core" id="sim-fuel">
+            </div>
+
+            <div class="slider-unit-group">
+              <div class="slider-top-label">
+                <span>Lonjakan Permintaan Musiman (%)</span>
+                <span id="val-demand" style="font-family: var(--font-mono); color: var(--color-primary);">+10%</span>
+              </div>
+              <input type="range" min="0" max="40" value="10" class="slider-core" id="sim-demand">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="double-bezel-card">
+        <div class="bezel-core-box" style="text-align: center;">
+          <div>
+            <div class="bezel-top-row">
+              <span style="font-weight: 700; font-size: 1rem;">Early Warning Risk Score</span>
+              <span class="badge-status badge-waspada" id="sim-status-badge">Waspada</span>
+            </div>
+
+            <div class="gauge-wrapper">
+              <div class="circular-gauge" id="sim-gauge">
+                <div class="gauge-inner-val">
+                  <div class="gauge-score" id="sim-score-val">58</div>
+                  <div class="gauge-label">EWI INDEX</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;" id="sim-headline">
+              MODERATE SUPPLY CHAIN PRESSURE
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;" id="sim-desc">
+              Kondisi pasokan pangan dalam level waspada. Perlu pemantauan berkala pada komoditas cabai dan bawang di sentra produksi utama.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; border-top: 1px solid var(--border-core); padding-top: 1.25rem;">
+            <div>
+              <div style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">EST. INFLATION</div>
+              <div style="font-size: 1.1rem; font-weight: 800; font-family: var(--font-mono); color: var(--color-danger);" id="sim-infl-val">+4.8%</div>
+            </div>
+            <div>
+              <div style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">AFFECTED PROV</div>
+              <div style="font-size: 1.1rem; font-weight: 800; font-family: var(--font-mono);" id="sim-aff-prov">4 Wilayah</div>
+            </div>
+            <div>
+              <div style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">ACTION URGENCY</div>
+              <div style="font-size: 1.1rem; font-weight: 800; font-family: var(--font-mono); color: var(--color-warning);" id="sim-urgency">Medium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-section" id="matrix-chapter">
+    <div class="chapter-heading-box">
+      <span class="chapter-eyebrow">Geospatial Intelligence</span>
+      <h2 class="chapter-title">Regional Risk Matrix & Policy Interventions</h2>
+      <p class="chapter-desc">
+        Pemeringkatan kerentanan 10 provinsi terpilih berdasarkan skor komposit Early Warning Index (EWI). Klik baris untuk melihat telaah mendalam.
+      </p>
+    </div>
+
+    <div class="asymmetric-bento-grid">
+      <div class="double-bezel-card bento-col-8">
+        <div class="bezel-core-box" style="padding: 1.5rem;">
+          <table class="custom-table" id="provinces-table">
+            <thead>
+              <tr>
+                <th>Provinsi</th>
+                <th>Skor EWI</th>
+                <th>Status</th>
+                <th>Faktor Pemicu Utama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="double-bezel-card bento-col-4">
+        <div class="bezel-core-box">
+          <div>
+            <div class="bezel-top-row">
+              <span class="bezel-h3" id="detail-prov-name" style="margin-bottom: 0;">Jawa Barat</span>
+              <span class="badge-status badge-siaga" id="detail-prov-badge">Siaga</span>
+            </div>
+
+            <div style="margin: 1.25rem 0;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; margin-bottom: 0.35rem;">Pemicu Risiko Utama:</div>
+              <p style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary); line-height: 1.4;" id="detail-prov-driver">
+                Anomali Curah Hujan Tinggi & Lonjakan Cabai Rawit (+22%)
+              </p>
+            </div>
+
+            <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-shell); border-left: 4px solid var(--color-primary); padding: 1.15rem; border-radius: 12px; margin-bottom: 1.5rem;">
+              <div style="font-size: 0.75rem; color: var(--color-primary); font-weight: 700; font-family: var(--font-mono); text-transform: uppercase; margin-bottom: 0.4rem;">Rekomendasi Aksi:</div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;" id="detail-prov-action">
+                Operasi pasar cabai merah dan stabilisasi pasokan dari sentra Blitar/Kediri.
+              </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <div style="background: var(--bg-surface-elevated); padding: 0.85rem; border-radius: 10px;">
+                <div style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">CURAH HUJAN 7H</div>
+                <div style="font-size: 1.2rem; font-weight: 800; font-family: var(--font-mono);" id="detail-prov-rain">64.2 mm</div>
+              </div>
+              <div style="background: var(--bg-surface-elevated); padding: 0.85rem; border-radius: 10px;">
+                <div style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">VOLATILITAS SUPLAI</div>
+                <div style="font-size: 1.2rem; font-weight: 800; font-family: var(--font-mono); color: var(--color-danger);" id="detail-prov-vol">Tinggi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-section" id="analytics-chapter" style="background: rgba(15, 23, 42, 0.02);">
+    <div class="chapter-heading-box">
+      <span class="chapter-eyebrow">Predictive Analytics</span>
+      <h2 class="chapter-title">Price Dynamics & XGBoost Forecasting</h2>
+      <p class="chapter-desc">
+        Dinamika kurva pergerakan harga komoditas historis dan proyeksi 30 hari ke depan hasil evaluasi walk-forward expanding window.
+      </p>
+    </div>
+
+    <div class="double-bezel-card">
+      <div class="bezel-core-box">
+        <div class="chart-filter-bar">
+          <button class="chart-pill active" onclick="switchCommodity('cabai_rawit', this)">Cabai Rawit Merah</button>
+          <button class="chart-pill" onclick="switchCommodity('bawang_merah', this)">Bawang Merah</button>
+          <button class="chart-pill" onclick="switchCommodity('beras_medium', this)">Beras Medium</button>
+          <button class="chart-pill" onclick="switchCommodity('daging_ayam', this)">Daging Ayam Ras</button>
+          <button class="chart-pill" onclick="switchCommodity('minyak_goreng', this)">Minyak Goreng</button>
+        </div>
+
+        <div style="height: 420px; width: 100%;">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-section" id="research-chapter">
+    <div class="chapter-heading-box">
+      <span class="chapter-eyebrow">Mathematical Rigor</span>
+      <h2 class="chapter-title">Methodology & Mathematical Proof</h2>
+      <p class="chapter-desc">
+        Formulasi indeks komposit EWI dan protokol pemodelan time-series anti-data leakage.
+      </p>
+    </div>
+
+    <div class="math-card">
+      <div id="math-eq" style="font-size: 1.4rem;">
+        $$EWI_i = 0.40 \cdot Z(\Delta P_i) + 0.30 \cdot Z(\text{Vol}_i) + 0.30 \cdot Z(\text{RainShock}_i)$$
+      </div>
+    </div>
+
+    <div class="asymmetric-bento-grid" style="margin-top: 2rem;">
+      <div class="double-bezel-card bento-col-6">
+        <div class="bezel-core-box">
+          <div class="bezel-top-row">
+            <h3 class="bezel-h3" style="margin: 0;">1. Komponen Pembentuk Indeks</h3>
+            <span class="bezel-badge">Standardized</span>
+          </div>
+          <ul style="padding-left: 1.25rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8;">
+            <li><strong>$\Delta P_i$</strong>: Laju deviasi harga riil terhadap Moving Average 30 Hari ($MA_{30d}$).</li>
+            <li><strong>$\text{Vol}_i$</strong>: Koefisien variasi harga 7 hari ($Std_{7d} / Mean_{7d}$).</li>
+            <li><strong>$\text{RainShock}_i$</strong>: Akumulasi anomali curah hujan 7 hari terhadap baseline BMKG.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="double-bezel-card bento-col-6">
+        <div class="bezel-core-box">
+          <div class="bezel-top-row">
+            <h3 class="bezel-h3" style="margin: 0;">2. Protokol Evaluasi Tanpa Leakage</h3>
+            <span class="bezel-badge">Strict ML</span>
+          </div>
+          <ul style="padding-left: 1.25rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8;">
+            <li><strong>Temporal Expanding Window</strong>: Data di-split berurutan tanpa pengacakan (shuffling).</li>
+            <li><strong>Lag Features</strong>: Seluruh rolling stats dihitung dengan shift 1 untuk mencegah lookahead.</li>
+            <li><strong>Scaler Isolation</strong>: StandardScaler di-fit eksklusif hanya pada set latih (train split).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p><strong>Tangkas Pangan</strong> &bull; Regional Food Security & Inflation Early Warning System</p>
+      <p style="margin-top: 0.4rem; color: var(--text-muted);">
+        Dikembangkan dengan Python, DuckDB, XGBoost, Chart.js & KaTeX &bull; 
+        <a href="notebook.ipynb" style="color: var(--color-primary); font-weight: 600; text-decoration: none;" target="_blank">Buka Jupyter Notebook</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
