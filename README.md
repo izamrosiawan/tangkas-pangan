@@ -59,16 +59,20 @@ Periode observasi mencakup **1 Januari 2023 hingga 31 Desember 2024** (731 hari 
 
 ## 2. Metodologi Analisis & Formulasi Kuantitatif
 
-1. **Transformasi Laju Deviasi Moving Average ($MA_{30d}$)**:
-   $$\Delta P_{i,t} = \frac{P_{i,t} - MA_{30d}(P_{i,t})}{MA_{30d}(P_{i,t})}$$
-2. **Volatilitas Harga Jangka Pendek (7 Hari)**:
-   $$\text{Vol}_{i,t} = \frac{\sigma_{7d}(P_{i,t})}{\mu_{7d}(P_{i,t})}$$
-3. **Anomali Curah Hujan Akumulatif ($\text{RainShock}$)**:
-   $$\text{RainShock}_{i,t} = \sum_{k=0}^{6} \text{Rainfall}_{i,t-k}$$
-4. **Formulasi Indeks Peringatan Dini Komposit (EWI)**:
-   $$EWI_i = 0.40 \cdot Z(\Delta P_i) + 0.30 \cdot Z(\text{Vol}_i) + 0.30 \cdot Z(\text{RainShock}_i)$$
-5. **Skala Klasifikasi Risiko Wilayah**:
-   $$\text{Status}(EWI_i) = \begin{cases} \text{Siaga (Tinggi)}, & EWI_i \ge 70.0 \\ \text{Waspada (Sedang)}, & 40.0 \le EWI_i < 70.0 \\ \text{Aman (Rendah)}, & EWI_i < 40.0 \end{cases}$$
+### A. Transformasi Laju Deviasi Moving Average ($MA_{30d}$)
+$$\Delta P_{i,t} = \frac{P_{i,t} - MA_{30d}(P_{i,t})}{MA_{30d}(P_{i,t})}$$
+
+### B. Volatilitas Harga Jangka Pendek (7 Hari)
+$$\text{Vol}_{i,t} = \frac{\sigma_{7d}(P_{i,t})}{\mu_{7d}(P_{i,t})}$$
+
+### C. Anomali Curah Hujan Akumulatif ($\text{RainShock}$)
+$$\text{RainShock}_{i,t} = \sum_{k=0}^{6} \text{Rainfall}_{i,t-k}$$
+
+### D. Formulasi Indeks Peringatan Dini Komposit (EWI)
+$$EWI_i = 0.40 \cdot Z(\Delta P_i) + 0.30 \cdot Z(\text{Vol}_i) + 0.30 \cdot Z(\text{RainShock}_i)$$
+
+### E. Skala Klasifikasi Ambang Batas Risiko Wilayah
+$$\text{Status}(EWI_i) = \begin{cases} \text{Siaga (Tinggi)}, & EWI_i \ge 70.0 \\ \text{Waspada (Sedang)}, & 40.0 \le EWI_i < 70.0 \\ \text{Aman (Rendah)}, & EWI_i < 40.0 \end{cases}$$
 
 ---
 
